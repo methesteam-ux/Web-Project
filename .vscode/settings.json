@@ -1,0 +1,17 @@
+{
+  // Java 소스 폴더와 컴파일 결과(.class)가 저장될 폴더
+  "java.project.sourcePaths": ["src/main/java"],
+  "java.project.outputPath": "bin",
+
+  // 컴파일할 때 참조할 jar
+  // - WEB-INF/lib : ojdbc11, JSTL (실행할 때도 필요해서 웹앱 안에 둠)
+  // - Tomcat lib  : servlet-api, jsp-api (실행할 때는 Tomcat이 제공하므로 웹앱에 넣지 않음)
+  // ※ 아래 Tomcat 경로를 실제로 압축을 푼 폴더로 바꾸세요. (역슬래시 대신 / 사용)
+  "java.project.referencedLibraries": [
+    "src/main/webapp/WEB-INF/lib/**/*.jar",
+    "D:/javaproject/apache-tomcat-11.0.29/lib/servlet-api.jar",
+    "D:/javaproject/apache-tomcat-11.0.29/lib/jsp-api.jar"
+  ],
+
+  "files.encoding": "utf8"
+}

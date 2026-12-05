@@ -1,0 +1,13 @@
+# 컴파일 결과
+bin/
+*.class
+
+# DB 접속 정보 (비밀번호) - db.properties.example 만 올립니다
+src/main/webapp/WEB-INF/db.properties
+
+# 외부 라이브러리 jar - 받는 곳은 WEB-INF/lib/README.txt 참고
+src/main/webapp/WEB-INF/lib/*.jar
+
+# OS / 편집기
+.DS_Store
+Thumbs.db

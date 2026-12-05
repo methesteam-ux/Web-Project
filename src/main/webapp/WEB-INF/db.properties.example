@@ -1,0 +1,5 @@
+# 이 파일을 같은 폴더에 복사해 이름을 db.properties 로 바꾸고 값을 채우세요.
+# db.properties 는 .gitignore 에 들어 있어서 GitHub에 올라가지 않습니다.
+db.url=jdbc:oracle:thin:@//localhost:1521/FREEPDB1
+db.user=myproj
+db.password=CHANGE_ME

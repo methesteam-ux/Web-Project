@@ -1,0 +1,12 @@
+{
+  "mappings": [
+    {
+      "source-path": "src/main/webapp/",
+      "deploy-path": "/"
+    },
+    {
+      "source-path": "bin/",
+      "deploy-path": "/WEB-INF/classes/"
+    }
+  ]
+}
