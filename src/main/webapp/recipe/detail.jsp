@@ -63,7 +63,24 @@
 			</div>
 		</div>
 
-		<p class="like-line">♥ 좋아요 ${ recipe.likeCnt }</p>
+		<%-- 좋아요 (Like-001). 폼으로 보내고 처리 뒤 이 화면으로 돌아온다 (화면 전체가 새로 그려짐) --%>
+		<div class="like-line">
+			♥ 좋아요 ${ recipe.likeCnt }
+			<c:choose>
+				<c:when test="${ not empty userVO }">
+					<form class="inline" action="${ pageContext.request.contextPath }/like/toggleProcess.do" method="post">
+						<input type="hidden" name="recipeNo" value="${ recipe.no }">
+						<c:choose>
+							<c:when test="${ liked }"><button type="submit" class="btn-sub">좋아요 취소</button></c:when>
+							<c:otherwise><button type="submit">좋아요</button></c:otherwise>
+						</c:choose>
+					</form>
+				</c:when>
+				<c:otherwise>
+					<span class="help">로그인하면 좋아요를 누를 수 있습니다.</span>
+				</c:otherwise>
+			</c:choose>
+		</div>
 
 		<%-- 버튼은 권한별로 보여 준다. 그래도 서버(컨트롤러)에서 다시 검사한다 (User-004) --%>
 		<c:set var="isWriter" value="${ not empty userVO and userVO.id eq recipe.writerId }"/>

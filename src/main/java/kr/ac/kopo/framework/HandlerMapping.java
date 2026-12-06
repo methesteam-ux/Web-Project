@@ -8,6 +8,7 @@ import kr.ac.kopo.controller.CommentWriteProcessController;
 import kr.ac.kopo.controller.Controller;
 import kr.ac.kopo.controller.JoinController;
 import kr.ac.kopo.controller.JoinProcessController;
+import kr.ac.kopo.controller.LikeToggleProcessController;
 import kr.ac.kopo.controller.LoginController;
 import kr.ac.kopo.controller.LoginProcessController;
 import kr.ac.kopo.controller.LogoutController;
@@ -55,6 +56,9 @@ public class HandlerMapping {
 		// 댓글
 		mappings.put("/comment/writeProcess.do", new CommentWriteProcessController());
 		mappings.put("/comment/deleteProcess.do", new CommentDeleteProcessController());
+
+		// 좋아요
+		mappings.put("/like/toggleProcess.do", new LikeToggleProcessController());
 	}
 
 	public Controller getController(String uri) {
