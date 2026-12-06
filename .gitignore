@@ -8,6 +8,9 @@ src/main/webapp/WEB-INF/db.properties
 # 외부 라이브러리 jar - 받는 곳은 WEB-INF/lib/README.txt 참고
 src/main/webapp/WEB-INF/lib/*.jar
 
+# 수업 자료 - GitHub에 올리지 않음
+reference/
+
 # OS / 편집기
 .DS_Store
 Thumbs.db
