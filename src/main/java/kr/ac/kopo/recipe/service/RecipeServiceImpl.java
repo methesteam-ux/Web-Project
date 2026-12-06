@@ -38,4 +38,9 @@ public class RecipeServiceImpl implements RecipeService {
 	public void modify(RecipeVO recipe) throws SQLException {
 		recipeDAO.update(recipe);
 	}
+
+	@Override
+	public void remove(int no) throws SQLException {
+		recipeDAO.delete(no);
+	}
 }

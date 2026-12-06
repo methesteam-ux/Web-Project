@@ -151,6 +151,20 @@ public class RecipeDAOImpl implements RecipeDAO {
 		}
 	}
 
+	@Override
+	public void delete(int no) throws SQLException {
+
+		String sql = "delete from t_recipe where no = ? ";
+
+		try (
+				Connection conn = new ConnectionFactory().getConnection();
+				PreparedStatement pstmt = conn.prepareStatement(sql);
+		) {
+			pstmt.setInt(1, no);
+			pstmt.executeUpdate();
+		}
+	}
+
 	/** 조회 결과 한 줄을 RecipeVO 로 */
 	private RecipeVO toRecipe(ResultSet rs) throws SQLException {
 		RecipeVO recipe = new RecipeVO();

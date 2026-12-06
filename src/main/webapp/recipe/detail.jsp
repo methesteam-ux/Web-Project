@@ -72,6 +72,14 @@
 			<c:if test="${ isWriter }">
 				<a class="btn" href="${ pageContext.request.contextPath }/recipe/update.do?no=${ recipe.no }">수정</a>
 			</c:if>
+			<c:if test="${ isWriter or userVO.type eq 'S' }">
+				<%-- 삭제는 POST 로만 (Sec-005). 누르면 확인 창, [취소]면 보내지 않는다 (UI-004) --%>
+				<form action="${ pageContext.request.contextPath }/recipe/deleteProcess.do" method="post"
+				      onsubmit="return confirm('레시피를 삭제하시겠습니까? 댓글과 좋아요도 함께 삭제됩니다.');">
+					<input type="hidden" name="no" value="${ recipe.no }">
+					<button type="submit" class="btn-danger">삭제</button>
+				</form>
+			</c:if>
 		</p>
 	</section>
 	<footer>

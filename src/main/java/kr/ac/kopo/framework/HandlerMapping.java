@@ -12,6 +12,7 @@ import kr.ac.kopo.controller.LogoutController;
 import kr.ac.kopo.controller.MyInfoUpdateController;
 import kr.ac.kopo.controller.MyInfoUpdateProcessController;
 import kr.ac.kopo.controller.MyPageController;
+import kr.ac.kopo.controller.RecipeDeleteProcessController;
 import kr.ac.kopo.controller.RecipeDetailController;
 import kr.ac.kopo.controller.RecipeListController;
 import kr.ac.kopo.controller.RecipeUpdateController;
@@ -47,6 +48,7 @@ public class HandlerMapping {
 		mappings.put("/recipe/writeProcess.do", new RecipeWriteProcessController());
 		mappings.put("/recipe/update.do", new RecipeUpdateController());
 		mappings.put("/recipe/updateProcess.do", new RecipeUpdateProcessController());
+		mappings.put("/recipe/deleteProcess.do", new RecipeDeleteProcessController());
 	}
 
 	public Controller getController(String uri) {

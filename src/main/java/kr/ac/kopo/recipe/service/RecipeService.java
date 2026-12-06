@@ -21,4 +21,7 @@ public interface RecipeService {
 
 	/** 레시피 수정. 작성자 확인은 컨트롤러가 먼저 한다 */
 	void modify(RecipeVO recipe) throws SQLException;
+
+	/** 레시피 삭제. 작성자·관리자 확인은 컨트롤러가 먼저 한다 */
+	void remove(int no) throws SQLException;
 }

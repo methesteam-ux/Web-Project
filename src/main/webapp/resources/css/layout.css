@@ -118,6 +118,16 @@ input[type="submit"]:hover {
 	text-decoration: none;
 }
 
+/* 삭제 버튼 */
+button.btn-danger {
+	border-color: #c92a2a;
+	background-color: #c92a2a;
+}
+
+button.btn-danger:hover {
+	background-color: #a61e1e;
+}
+
 /* 보조 버튼: 목록, 취소 */
 .btn-sub {
 	background-color: #fff;
