@@ -20,4 +20,14 @@ public class CommentServiceImpl implements CommentService {
 	public void write(CommentVO comment) throws SQLException {
 		commentDAO.insert(comment);
 	}
+
+	@Override
+	public CommentVO getComment(int no) throws SQLException {
+		return commentDAO.selectByNo(no);
+	}
+
+	@Override
+	public void remove(int no) throws SQLException {
+		commentDAO.delete(no);
+	}
 }

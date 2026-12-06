@@ -93,7 +93,18 @@
 					<ul class="comment-list">
 						<c:forEach var="comment" items="${ commentList }">
 							<li>
-								<p class="meta"><c:out value="${ comment.writerName }"/> · ${ comment.regDate }</p>
+								<p class="meta">
+									<c:out value="${ comment.writerName }"/> · ${ comment.regDate }
+									<%-- 댓글 작성자와 관리자에게만 [삭제]. 서버에서 다시 검사한다 (Cmt-002) --%>
+									<c:if test="${ not empty userVO and (userVO.id eq comment.writerId or userVO.type eq 'S') }">
+										<form class="inline" action="${ pageContext.request.contextPath }/comment/deleteProcess.do" method="post"
+										      onsubmit="return confirm('댓글을 삭제하시겠습니까?');">
+											<input type="hidden" name="commentNo" value="${ comment.no }">
+											<input type="hidden" name="recipeNo" value="${ recipe.no }">
+											<button type="submit" class="btn-danger btn-small">삭제</button>
+										</form>
+									</c:if>
+								</p>
 								<div class="pre-wrap"><c:out value="${ comment.content }"/></div>
 							</li>
 						</c:forEach>

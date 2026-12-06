@@ -329,3 +329,13 @@ img.detail-photo {
 	width: 500px;
 	height: 60px;
 }
+
+form.inline {
+	display: inline;
+	margin-left: 8px;
+}
+
+.btn-small {
+	padding: 2px 8px;
+	font-size: 12px;
+}

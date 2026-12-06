@@ -12,4 +12,10 @@ public interface CommentService {
 
 	/** 댓글 등록. 로그인·레시피 확인·입력 검사는 컨트롤러가 먼저 한다 */
 	void write(CommentVO comment) throws SQLException;
+
+	/** 댓글 하나 (없으면 null) */
+	CommentVO getComment(int no) throws SQLException;
+
+	/** 댓글 삭제. 작성자·관리자 확인은 컨트롤러가 먼저 한다 */
+	void remove(int no) throws SQLException;
 }

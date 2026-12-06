@@ -62,6 +62,40 @@ public class CommentDAOImpl implements CommentDAO {
 		}
 	}
 
+	@Override
+	public CommentVO selectByNo(int no) throws SQLException {
+
+		String sql = SELECT_COMMENT + " where c.no = ? ";
+
+		try (
+				Connection conn = new ConnectionFactory().getConnection();
+				PreparedStatement pstmt = conn.prepareStatement(sql);
+		) {
+			pstmt.setInt(1, no);
+
+			try (ResultSet rs = pstmt.executeQuery()) {
+				if (rs.next()) {
+					return toComment(rs);
+				}
+			}
+		}
+		return null;
+	}
+
+	@Override
+	public void delete(int no) throws SQLException {
+
+		String sql = "delete from t_comment where no = ? ";
+
+		try (
+				Connection conn = new ConnectionFactory().getConnection();
+				PreparedStatement pstmt = conn.prepareStatement(sql);
+		) {
+			pstmt.setInt(1, no);
+			pstmt.executeUpdate();
+		}
+	}
+
 	/** 조회 결과 한 줄을 CommentVO 로 */
 	private CommentVO toComment(ResultSet rs) throws SQLException {
 		CommentVO comment = new CommentVO();
