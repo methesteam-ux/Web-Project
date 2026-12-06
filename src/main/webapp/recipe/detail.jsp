@@ -4,6 +4,7 @@
 <%--
 	레시피 상세 (S-02). F-10
 	request : recipe (레시피)
+	버튼: [목록] 모두, [수정] 작성자만, [삭제] 작성자·관리자 (F-13)
 	좋아요 버튼·댓글 영역은 3단계(F-14~F-16)에서 붙인다.
 --%>
 <!DOCTYPE html>
@@ -64,8 +65,13 @@
 
 		<p class="like-line">♥ 좋아요 ${ recipe.likeCnt }</p>
 
+		<%-- 버튼은 권한별로 보여 준다. 그래도 서버(컨트롤러)에서 다시 검사한다 (User-004) --%>
+		<c:set var="isWriter" value="${ not empty userVO and userVO.id eq recipe.writerId }"/>
 		<p class="buttons">
 			<a class="btn btn-sub" href="${ pageContext.request.contextPath }/recipe/list.do">목록</a>
+			<c:if test="${ isWriter }">
+				<a class="btn" href="${ pageContext.request.contextPath }/recipe/update.do?no=${ recipe.no }">수정</a>
+			</c:if>
 		</p>
 	</section>
 	<footer>

@@ -21,4 +21,7 @@ public interface RecipeDAO {
 
 	/** 레시피 저장 (번호는 시퀀스, 조회수 0) */
 	void insert(RecipeVO recipe) throws SQLException;
+
+	/** 레시피 수정 (작성자·조회수·등록일은 그대로) */
+	void update(RecipeVO recipe) throws SQLException;
 }

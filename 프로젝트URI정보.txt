@@ -51,3 +51,4 @@
 - 공통 JSP: /include/topMenu.jsp, /include/footer.jsp (모든 화면에 include)
             /common/alert.jsp (알림 후 이동), /common/error.jsp (web.xml error-page)
 - 권한 검사: 컨트롤러 맨 앞에서 kr.ac.kopo.util.AccessUtil (needLogin / needAdmin / noPermission)
+- 레시피 등록·수정 폼은 입력칸을 /recipe/formFields.jsp 하나로 같이 쓴다 (<jsp:include>). 입력 검사는 kr.ac.kopo.controller.RecipeForm
