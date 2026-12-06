@@ -15,6 +15,8 @@ import kr.ac.kopo.controller.LogoutController;
 import kr.ac.kopo.controller.MyInfoUpdateController;
 import kr.ac.kopo.controller.MyInfoUpdateProcessController;
 import kr.ac.kopo.controller.MyPageController;
+import kr.ac.kopo.controller.NoticeDetailController;
+import kr.ac.kopo.controller.NoticeListController;
 import kr.ac.kopo.controller.RecipeDeleteProcessController;
 import kr.ac.kopo.controller.RecipeDetailController;
 import kr.ac.kopo.controller.RecipeListController;
@@ -59,6 +61,10 @@ public class HandlerMapping {
 
 		// 좋아요
 		mappings.put("/like/toggleProcess.do", new LikeToggleProcessController());
+
+		// 공지
+		mappings.put("/notice/list.do", new NoticeListController());
+		mappings.put("/notice/detail.do", new NoticeDetailController());
 	}
 
 	public Controller getController(String uri) {

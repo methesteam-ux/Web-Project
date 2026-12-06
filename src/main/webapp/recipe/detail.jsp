@@ -3,9 +3,9 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
 	레시피 상세 (S-02). F-10
-	request : recipe (레시피)
+	request : recipe (레시피), commentList (댓글 목록), liked (로그인했을 때 내가 좋아요했는지)
 	버튼: [목록] 모두, [수정] 작성자만, [삭제] 작성자·관리자 (F-13)
-	좋아요 버튼·댓글 영역은 3단계(F-14~F-16)에서 붙인다.
+	좋아요(F-16)·댓글 등록(F-14)은 로그인한 사용자만, 댓글 [삭제](F-15)는 댓글 작성자·관리자만
 --%>
 <!DOCTYPE html>
 <html lang="ko">

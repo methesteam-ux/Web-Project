@@ -1,0 +1,36 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%--
+	공지 상세 (S-10). F-18
+	request : notice (제목, 작성자 이름, 등록일, 내용)
+	버튼: [목록] 모두
+--%>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title><c:out value="${ notice.title }"/> - 요리 레시피 공유</title>
+</head>
+<body>
+	<header>
+		<jsp:include page="/include/topMenu.jsp" />
+	</header>
+	<section>
+		<div class="detail-head">
+			<h2><c:out value="${ notice.title }"/></h2>
+			<p class="meta">작성자 <c:out value="${ notice.writerName }"/> · ${ notice.regDate }</p>
+		</div>
+
+		<%-- 내용은 입력한 줄바꿈 그대로 (UI-005) --%>
+		<div class="pre-wrap box"><c:out value="${ notice.content }"/></div>
+
+		<p class="buttons">
+			<a class="btn btn-sub" href="${ pageContext.request.contextPath }/notice/list.do">목록</a>
+		</p>
+	</section>
+	<footer>
+		<jsp:include page="/include/footer.jsp" />
+	</footer>
+</body>
+</html>
