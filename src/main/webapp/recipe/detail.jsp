@@ -84,7 +84,7 @@
 
 		<%-- 버튼은 권한별로 보여 준다. 그래도 서버(컨트롤러)에서 다시 검사한다 (User-004) --%>
 		<c:set var="isWriter" value="${ not empty userVO and userVO.id eq recipe.writerId }"/>
-		<p class="buttons">
+		<div class="buttons">
 			<a class="btn btn-sub" href="${ pageContext.request.contextPath }/recipe/list.do">목록</a>
 			<c:if test="${ isWriter }">
 				<a class="btn" href="${ pageContext.request.contextPath }/recipe/update.do?no=${ recipe.no }">수정</a>
@@ -97,7 +97,7 @@
 					<button type="submit" class="btn-danger">삭제</button>
 				</form>
 			</c:if>
-		</p>
+		</div>
 
 		<%-- 댓글 (Cmt-001). 누구나 보고, 로그인한 사용자만 쓴다 --%>
 		<div class="comments">
@@ -110,7 +110,7 @@
 					<ul class="comment-list">
 						<c:forEach var="comment" items="${ commentList }">
 							<li>
-								<p class="meta">
+								<div class="meta">
 									<c:out value="${ comment.writerName }"/> · ${ comment.regDate }
 									<%-- 댓글 작성자와 관리자에게만 [삭제]. 서버에서 다시 검사한다 (Cmt-002) --%>
 									<c:if test="${ not empty userVO and (userVO.id eq comment.writerId or userVO.type eq 'S') }">
@@ -121,7 +121,7 @@
 											<button type="submit" class="btn-danger btn-small">삭제</button>
 										</form>
 									</c:if>
-								</p>
+								</div>
 								<div class="pre-wrap"><c:out value="${ comment.content }"/></div>
 							</li>
 						</c:forEach>

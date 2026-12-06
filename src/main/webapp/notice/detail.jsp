@@ -25,7 +25,7 @@
 		<%-- 내용은 입력한 줄바꿈 그대로 (UI-005) --%>
 		<div class="pre-wrap box"><c:out value="${ notice.content }"/></div>
 
-		<p class="buttons">
+		<div class="buttons">
 			<a class="btn btn-sub" href="${ pageContext.request.contextPath }/notice/list.do">목록</a>
 			<c:if test="${ userVO.type eq 'S' }">
 				<a class="btn" href="${ pageContext.request.contextPath }/notice/update.do?no=${ notice.no }">수정</a>
@@ -36,7 +36,7 @@
 					<button type="submit" class="btn-danger">삭제</button>
 				</form>
 			</c:if>
-		</p>
+		</div>
 	</section>
 	<footer>
 		<jsp:include page="/include/footer.jsp" />

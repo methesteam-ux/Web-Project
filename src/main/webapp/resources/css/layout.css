@@ -281,7 +281,12 @@ img.detail-photo {
 	color: #e8590c;
 }
 
-/* 버튼 줄. form 으로 된 버튼도 한 줄에 놓는다 */
+/* 버튼 줄. form 으로 된 버튼도 한 줄에 놓는다.
+   form 은 <p> 안에 넣을 수 없어서 <div class="buttons"> 를 쓰고, <p> 와 같은 위아래 여백을 준다 */
+.buttons {
+	margin: 1em 0;
+}
+
 .buttons form {
 	display: inline;
 }
