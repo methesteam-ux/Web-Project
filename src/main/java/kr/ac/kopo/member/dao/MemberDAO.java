@@ -9,6 +9,9 @@ public interface MemberDAO {
 	/** 아이디로 회원 조회 (비밀번호는 읽지 않음). 없으면 null */
 	MemberVO selectById(String id) throws SQLException;
 
+	/** 아이디와 비밀번호(해시값)가 맞는 회원 조회 (비밀번호는 읽지 않음). 없으면 null */
+	MemberVO selectByIdAndPassword(String id, String passwordHash) throws SQLException;
+
 	/** 회원 저장 (password 는 해시값). 같은 아이디가 있으면 SQLIntegrityConstraintViolationException */
 	void insert(MemberVO member) throws SQLException;
 }

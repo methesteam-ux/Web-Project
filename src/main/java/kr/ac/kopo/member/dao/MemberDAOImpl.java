@@ -37,6 +37,29 @@ public class MemberDAOImpl implements MemberDAO {
 	}
 
 	@Override
+	public MemberVO selectByIdAndPassword(String id, String passwordHash) throws SQLException {
+
+		String sql  = "select id, name, type, to_char(reg_date, 'yyyy-mm-dd') as reg_date ";
+			   sql += "  from t_member ";
+			   sql += " where id = ? and password = ? ";
+
+		try (
+				Connection conn = new ConnectionFactory().getConnection();
+				PreparedStatement pstmt = conn.prepareStatement(sql);
+		) {
+			pstmt.setString(1, id);
+			pstmt.setString(2, passwordHash);
+
+			try (ResultSet rs = pstmt.executeQuery()) {
+				if (rs.next()) {
+					return toMember(rs);
+				}
+			}
+		}
+		return null;
+	}
+
+	@Override
 	public void insert(MemberVO member) throws SQLException {
 
 		String sql  = "insert into t_member (id, password, name, type, reg_date) ";

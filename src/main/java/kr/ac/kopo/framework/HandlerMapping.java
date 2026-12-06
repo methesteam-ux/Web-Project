@@ -7,6 +7,8 @@ import kr.ac.kopo.controller.Controller;
 import kr.ac.kopo.controller.DbTestController;
 import kr.ac.kopo.controller.JoinController;
 import kr.ac.kopo.controller.JoinProcessController;
+import kr.ac.kopo.controller.LoginController;
+import kr.ac.kopo.controller.LoginProcessController;
 import kr.ac.kopo.controller.RecipeListController;
 
 /**
@@ -23,6 +25,8 @@ public class HandlerMapping {
 		// 회원
 		mappings.put("/join.do", new JoinController());
 		mappings.put("/joinProcess.do", new JoinProcessController());
+		mappings.put("/login.do", new LoginController());
+		mappings.put("/loginProcess.do", new LoginProcessController());
 
 		// 레시피
 		mappings.put("/recipe/list.do", new RecipeListController());

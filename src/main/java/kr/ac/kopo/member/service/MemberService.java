@@ -14,4 +14,10 @@ public interface MemberService {
 	 * 같은 아이디로 동시에 가입해 저장에 실패하면 false
 	 */
 	boolean join(MemberVO member) throws SQLException;
+
+	/**
+	 * 로그인. 비밀번호는 평문으로 받아 해시한 값으로 조회한다.
+	 * 맞는 회원이 없으면 null. 돌려주는 VO 에는 비밀번호가 없다
+	 */
+	MemberVO login(String id, String password) throws SQLException;
 }
