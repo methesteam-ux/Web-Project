@@ -9,6 +9,7 @@ import kr.ac.kopo.controller.JoinProcessController;
 import kr.ac.kopo.controller.LoginController;
 import kr.ac.kopo.controller.LoginProcessController;
 import kr.ac.kopo.controller.LogoutController;
+import kr.ac.kopo.controller.MyPageController;
 import kr.ac.kopo.controller.RecipeListController;
 
 /**
@@ -28,6 +29,7 @@ public class HandlerMapping {
 		mappings.put("/login.do", new LoginController());
 		mappings.put("/loginProcess.do", new LoginProcessController());
 		mappings.put("/logout.do", new LogoutController());
+		mappings.put("/mypage.do", new MyPageController());
 
 		// 레시피
 		mappings.put("/recipe/list.do", new RecipeListController());

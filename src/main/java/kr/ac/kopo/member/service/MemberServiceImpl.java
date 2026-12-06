@@ -38,4 +38,9 @@ public class MemberServiceImpl implements MemberService {
 	public MemberVO login(String id, String password) throws SQLException {
 		return memberDAO.selectByIdAndPassword(id, PasswordUtil.hash(password));
 	}
+
+	@Override
+	public MemberVO getMember(String id) throws SQLException {
+		return memberDAO.selectById(id);
+	}
 }

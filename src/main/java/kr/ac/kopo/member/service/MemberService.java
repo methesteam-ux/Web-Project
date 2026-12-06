@@ -20,4 +20,7 @@ public interface MemberService {
 	 * 맞는 회원이 없으면 null. 돌려주는 VO 에는 비밀번호가 없다
 	 */
 	MemberVO login(String id, String password) throws SQLException;
+
+	/** 회원 정보 (비밀번호 없음). 없으면 null */
+	MemberVO getMember(String id) throws SQLException;
 }
