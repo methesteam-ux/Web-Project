@@ -13,5 +13,16 @@
     "D:/javaproject/apache-tomcat-11.0.29/lib/jsp-api.jar"
   ],
 
+  // 컴파일에 쓸 JDK. Tomcat이 Java 21로 돌기 때문에 21로 고정한다.
+  // (지정하지 않으면 VS Code Java 확장에 들어 있는 JRE 25로 컴파일되어 Tomcat이 클래스를 못 읽음)
+  // ※ 다른 PC에서는 JDK 21을 설치한 폴더로 바꾸세요.
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-21",
+      "path": "C:/Program Files/Eclipse Adoptium/jdk-21.0.13.10002-hotspot",
+      "default": true
+    }
+  ],
+
   "files.encoding": "utf8"
 }
