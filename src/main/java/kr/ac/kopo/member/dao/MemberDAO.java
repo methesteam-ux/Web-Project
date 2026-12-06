@@ -1,6 +1,7 @@
 package kr.ac.kopo.member.dao;
 
 import java.sql.SQLException;
+import java.util.List;
 
 import kr.ac.kopo.member.vo.MemberVO;
 
@@ -17,4 +18,7 @@ public interface MemberDAO {
 
 	/** 이름 수정. member 의 password(해시값)가 null 이 아니면 비밀번호도 바꾼다 */
 	void update(MemberVO member) throws SQLException;
+
+	/** 전체 회원 목록 (최근 가입한 회원이 위, 비밀번호는 읽지 않음). 관리자 회원 관리 */
+	List<MemberVO> selectAll() throws SQLException;
 }

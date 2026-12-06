@@ -4,6 +4,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 import kr.ac.kopo.member.vo.MemberVO;
 import kr.ac.kopo.util.ConnectionFactory;
@@ -105,6 +107,28 @@ public class MemberDAOImpl implements MemberDAO {
 
 			pstmt.executeUpdate();
 		}
+	}
+
+	@Override
+	public List<MemberVO> selectAll() throws SQLException {
+
+		// 정렬은 날짜 글자(별칭 reg_date)가 아니라 실제 가입 시각(m.reg_date)으로 한다. 시각이 같으면 아이디 순
+		String sql  = "select m.id, m.name, m.type, to_char(m.reg_date, 'yyyy-mm-dd') as reg_date ";
+			   sql += "  from t_member m ";
+			   sql += " order by m.reg_date desc, m.id ";
+
+		List<MemberVO> list = new ArrayList<MemberVO>();
+
+		try (
+				Connection conn = new ConnectionFactory().getConnection();
+				PreparedStatement pstmt = conn.prepareStatement(sql);
+				ResultSet rs = pstmt.executeQuery();
+		) {
+			while (rs.next()) {
+				list.add(toMember(rs));
+			}
+		}
+		return list;
 	}
 
 	/** 조회 결과 한 줄을 MemberVO 로 (비밀번호는 넣지 않는다) */

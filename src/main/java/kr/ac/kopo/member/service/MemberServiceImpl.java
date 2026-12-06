@@ -2,6 +2,7 @@ package kr.ac.kopo.member.service;
 
 import java.sql.SQLException;
 import java.sql.SQLIntegrityConstraintViolationException;
+import java.util.List;
 
 import kr.ac.kopo.member.dao.MemberDAO;
 import kr.ac.kopo.member.dao.MemberDAOImpl;
@@ -58,5 +59,10 @@ public class MemberServiceImpl implements MemberService {
 			member.setPassword(PasswordUtil.hash(newPassword));
 		}
 		memberDAO.update(member);
+	}
+
+	@Override
+	public List<MemberVO> getMemberList() throws SQLException {
+		return memberDAO.selectAll();
 	}
 }

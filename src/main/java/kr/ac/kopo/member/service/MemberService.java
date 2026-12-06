@@ -1,6 +1,7 @@
 package kr.ac.kopo.member.service;
 
 import java.sql.SQLException;
+import java.util.List;
 
 import kr.ac.kopo.member.vo.MemberVO;
 
@@ -29,4 +30,7 @@ public interface MemberService {
 
 	/** 내 정보 수정. newPassword(평문)가 null 이면 비밀번호는 그대로 둔다 */
 	void updateMyInfo(String id, String name, String newPassword) throws SQLException;
+
+	/** 전체 회원 목록 (최근 가입한 회원이 위). 관리자 확인은 컨트롤러가 먼저 한다 */
+	List<MemberVO> getMemberList() throws SQLException;
 }
