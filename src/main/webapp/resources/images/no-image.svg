@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-label="사진 없음">
+  <title>사진 없음</title>
+  <rect width="400" height="300" fill="#f3efe9"/>
+  <g fill="none" stroke="#b9ab98" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 접시 -->
+    <circle cx="200" cy="130" r="58"/>
+    <circle cx="200" cy="130" r="38" stroke-width="3"/>
+    <!-- 포크 -->
+    <path d="M112 82 v34 M100 82 v22 a12 12 0 0 0 24 0 v-22 M112 116 v62"/>
+    <!-- 나이프 -->
+    <path d="M288 82 c14 10 14 40 0 52 M288 82 v96"/>
+  </g>
+  <text x="200" y="238" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="22" fill="#8c7d6a">사진 없음</text>
+</svg>
