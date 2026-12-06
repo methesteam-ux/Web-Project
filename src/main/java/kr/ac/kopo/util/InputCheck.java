@@ -16,6 +16,15 @@ public class InputCheck {
 		return s == null ? "" : s.trim();
 	}
 
+	/** 숫자로 바꾼다. 비었거나 숫자가 아니면 null (주소의 번호 등) */
+	public static Integer toInt(String s) {
+		try {
+			return Integer.valueOf(trim(s));
+		} catch (NumberFormatException e) {
+			return null;
+		}
+	}
+
 	/** 아이디: 영문 소문자로 시작하는 영문 소문자·숫자 4~20자 */
 	public static boolean isValidId(String id) {
 		return id.matches("[a-z][a-z0-9]{3,19}");

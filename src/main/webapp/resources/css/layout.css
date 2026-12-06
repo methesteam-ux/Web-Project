@@ -208,6 +208,69 @@ textarea {
 	white-space: pre-wrap;
 }
 
+/* ---------- 레시피 상세 (detail.jsp) ---------- */
+.badge {
+	display: inline-block;
+	padding: 2px 10px;
+	border-radius: 10px;
+	background-color: #fff4ec;
+	color: #e8590c;
+	font-size: 13px;
+	font-weight: bold;
+}
+
+.detail-head h2 {
+	margin: 8px 0;
+}
+
+.meta {
+	color: #777;
+	font-size: 14px;
+}
+
+.detail-top {
+	display: flex;
+	gap: 24px;
+	align-items: flex-start;
+	margin: 20px 0;
+}
+
+img.detail-photo {
+	width: 360px;
+	height: 270px;
+	object-fit: cover;
+	border-radius: 6px;
+	background-color: #eee;
+}
+
+.detail-cols {
+	display: flex;
+	gap: 24px;
+}
+
+.detail-cols > div {
+	flex: 1;
+}
+
+.box {
+	padding: 12px;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	background-color: #fff;
+	line-height: 1.6;
+}
+
+.like-line {
+	margin-top: 24px;
+	font-weight: bold;
+	color: #e8590c;
+}
+
+/* 버튼 줄. form 으로 된 버튼도 한 줄에 놓는다 */
+.buttons form {
+	display: inline;
+}
+
 /* ---------- 오류 화면 (error.jsp) ---------- */
 .error-box {
 	padding: 60px 0;

@@ -45,6 +45,40 @@ public class RecipeDAOImpl implements RecipeDAO {
 		return list;
 	}
 
+	@Override
+	public RecipeVO selectByNo(int no) throws SQLException {
+
+		String sql = SELECT_RECIPE + " where r.no = ? ";
+
+		try (
+				Connection conn = new ConnectionFactory().getConnection();
+				PreparedStatement pstmt = conn.prepareStatement(sql);
+		) {
+			pstmt.setInt(1, no);
+
+			try (ResultSet rs = pstmt.executeQuery()) {
+				if (rs.next()) {
+					return toRecipe(rs);
+				}
+			}
+		}
+		return null;
+	}
+
+	@Override
+	public int increaseViewCnt(int no) throws SQLException {
+
+		String sql = "update t_recipe set view_cnt = view_cnt + 1 where no = ? ";
+
+		try (
+				Connection conn = new ConnectionFactory().getConnection();
+				PreparedStatement pstmt = conn.prepareStatement(sql);
+		) {
+			pstmt.setInt(1, no);
+			return pstmt.executeUpdate();
+		}
+	}
+
 	/** 조회 결과 한 줄을 RecipeVO 로 */
 	private RecipeVO toRecipe(ResultSet rs) throws SQLException {
 		RecipeVO recipe = new RecipeVO();

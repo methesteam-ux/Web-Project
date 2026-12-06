@@ -9,4 +9,10 @@ public interface RecipeService {
 
 	/** 레시피 전체 (최신순) */
 	List<RecipeVO> getRecipeList() throws SQLException;
+
+	/** 상세 보기: 조회수를 1 올리고 레시피를 돌려준다. 없으면 null */
+	RecipeVO viewRecipe(int no) throws SQLException;
+
+	/** 레시피 한 개 (조회수는 그대로). 없으면 null. 수정·삭제의 작성자 확인용 */
+	RecipeVO getRecipe(int no) throws SQLException;
 }

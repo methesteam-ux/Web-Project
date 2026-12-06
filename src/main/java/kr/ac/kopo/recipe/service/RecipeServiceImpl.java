@@ -15,4 +15,17 @@ public class RecipeServiceImpl implements RecipeService {
 	public List<RecipeVO> getRecipeList() throws SQLException {
 		return recipeDAO.selectAll();
 	}
+
+	@Override
+	public RecipeVO viewRecipe(int no) throws SQLException {
+		if (recipeDAO.increaseViewCnt(no) == 0) {
+			return null;
+		}
+		return recipeDAO.selectByNo(no);
+	}
+
+	@Override
+	public RecipeVO getRecipe(int no) throws SQLException {
+		return recipeDAO.selectByNo(no);
+	}
 }
