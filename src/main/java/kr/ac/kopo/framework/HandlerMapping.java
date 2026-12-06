@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 import kr.ac.kopo.controller.Controller;
-import kr.ac.kopo.controller.DbTestController;
 import kr.ac.kopo.controller.JoinController;
 import kr.ac.kopo.controller.JoinProcessController;
 import kr.ac.kopo.controller.LoginController;
@@ -30,9 +29,6 @@ public class HandlerMapping {
 
 		// 레시피
 		mappings.put("/recipe/list.do", new RecipeListController());
-
-		// 임시: DB 연결 확인 (F-02 로그인이 끝나면 지운다)
-		mappings.put("/dbtest.do", new DbTestController());
 	}
 
 	public Controller getController(String uri) {
