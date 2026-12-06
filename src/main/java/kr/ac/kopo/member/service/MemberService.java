@@ -23,4 +23,10 @@ public interface MemberService {
 
 	/** 회원 정보 (비밀번호 없음). 없으면 null */
 	MemberVO getMember(String id) throws SQLException;
+
+	/** 비밀번호(평문)가 맞는지 */
+	boolean checkPassword(String id, String password) throws SQLException;
+
+	/** 내 정보 수정. newPassword(평문)가 null 이면 비밀번호는 그대로 둔다 */
+	void updateMyInfo(String id, String name, String newPassword) throws SQLException;
 }

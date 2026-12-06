@@ -14,4 +14,7 @@ public interface MemberDAO {
 
 	/** 회원 저장 (password 는 해시값). 같은 아이디가 있으면 SQLIntegrityConstraintViolationException */
 	void insert(MemberVO member) throws SQLException;
+
+	/** 이름 수정. member 의 password(해시값)가 null 이 아니면 비밀번호도 바꾼다 */
+	void update(MemberVO member) throws SQLException;
 }

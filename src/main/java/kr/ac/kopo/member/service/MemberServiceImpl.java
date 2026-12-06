@@ -43,4 +43,20 @@ public class MemberServiceImpl implements MemberService {
 	public MemberVO getMember(String id) throws SQLException {
 		return memberDAO.selectById(id);
 	}
+
+	@Override
+	public boolean checkPassword(String id, String password) throws SQLException {
+		return memberDAO.selectByIdAndPassword(id, PasswordUtil.hash(password)) != null;
+	}
+
+	@Override
+	public void updateMyInfo(String id, String name, String newPassword) throws SQLException {
+		MemberVO member = new MemberVO();
+		member.setId(id);
+		member.setName(name);
+		if (newPassword != null) {
+			member.setPassword(PasswordUtil.hash(newPassword));
+		}
+		memberDAO.update(member);
+	}
 }

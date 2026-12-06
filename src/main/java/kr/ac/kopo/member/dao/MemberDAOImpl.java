@@ -77,6 +77,36 @@ public class MemberDAOImpl implements MemberDAO {
 		}
 	}
 
+	@Override
+	public void update(MemberVO member) throws SQLException {
+
+		// 새 비밀번호가 있을 때와 없을 때 SQL 을 고른다 (값은 모두 ? 로 넣는다)
+		boolean withPassword = member.getPassword() != null;
+
+		String sql;
+		if (withPassword) {
+			sql  = "update t_member set name = ?, password = ? ";
+			sql += " where id = ? ";
+		} else {
+			sql  = "update t_member set name = ? ";
+			sql += " where id = ? ";
+		}
+
+		try (
+				Connection conn = new ConnectionFactory().getConnection();
+				PreparedStatement pstmt = conn.prepareStatement(sql);
+		) {
+			int i = 1;
+			pstmt.setString(i++, member.getName());
+			if (withPassword) {
+				pstmt.setString(i++, member.getPassword());
+			}
+			pstmt.setString(i++, member.getId());
+
+			pstmt.executeUpdate();
+		}
+	}
+
 	/** 조회 결과 한 줄을 MemberVO 로 (비밀번호는 넣지 않는다) */
 	private MemberVO toMember(ResultSet rs) throws SQLException {
 		MemberVO member = new MemberVO();
