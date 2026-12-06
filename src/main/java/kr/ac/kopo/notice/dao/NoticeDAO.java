@@ -12,4 +12,7 @@ public interface NoticeDAO {
 
 	/** 공지 하나 (없으면 null) */
 	NoticeVO selectByNo(int no) throws SQLException;
+
+	/** 공지 등록 (번호는 시퀀스, 등록일은 sysdate) */
+	void insert(NoticeVO notice) throws SQLException;
 }

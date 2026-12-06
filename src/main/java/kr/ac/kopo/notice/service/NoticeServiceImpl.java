@@ -20,4 +20,9 @@ public class NoticeServiceImpl implements NoticeService {
 	public NoticeVO getNotice(int no) throws SQLException {
 		return noticeDAO.selectByNo(no);
 	}
+
+	@Override
+	public void write(NoticeVO notice) throws SQLException {
+		noticeDAO.insert(notice);
+	}
 }

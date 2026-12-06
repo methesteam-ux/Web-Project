@@ -12,4 +12,7 @@ public interface NoticeService {
 
 	/** 공지 하나 (없으면 null) */
 	NoticeVO getNotice(int no) throws SQLException;
+
+	/** 공지 등록. 관리자 확인·입력 검사는 컨트롤러가 먼저 한다 */
+	void write(NoticeVO notice) throws SQLException;
 }

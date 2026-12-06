@@ -4,6 +4,7 @@
 <%--
 	공지 목록 (S-09). F-17
 	request : noticeList (공지 목록: 번호, 제목, 작성자 이름, 등록일. 최근 공지가 위)
+	[공지 등록] 버튼은 관리자에게만 보인다 (서버에서도 다시 확인)
 --%>
 <!DOCTYPE html>
 <html lang="ko">
@@ -17,6 +18,13 @@
 	</header>
 	<section>
 		<h2>공지사항</h2>
+
+		<c:if test="${ userVO.type eq 'S' }">
+			<div class="page-head">
+				<p></p>
+				<a class="btn" href="${ pageContext.request.contextPath }/notice/write.do">공지 등록</a>
+			</div>
+		</c:if>
 
 		<c:choose>
 			<c:when test="${ empty noticeList }">

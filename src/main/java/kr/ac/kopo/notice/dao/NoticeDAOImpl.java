@@ -74,4 +74,21 @@ public class NoticeDAOImpl implements NoticeDAO {
 		}
 		return null;
 	}
+
+	@Override
+	public void insert(NoticeVO notice) throws SQLException {
+
+		String sql  = "insert into t_notice (no, writer_id, title, content, reg_date) ";
+			   sql += "values (seq_t_notice_no.nextval, ?, ?, ?, sysdate) ";
+
+		try (
+				Connection conn = new ConnectionFactory().getConnection();
+				PreparedStatement pstmt = conn.prepareStatement(sql);
+		) {
+			pstmt.setString(1, notice.getWriterId());
+			pstmt.setString(2, notice.getTitle());
+			pstmt.setString(3, notice.getContent());
+			pstmt.executeUpdate();
+		}
+	}
 }
