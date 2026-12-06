@@ -7,7 +7,8 @@
 로그인폼				/login.do							kr.ac.kopo.controller.LoginController						/member/loginForm.jsp
 로그인수행				/loginProcess.do					kr.ac.kopo.controller.LoginProcessController				성공시 redirect:/recipe/list.do
 																														실패시 /member/loginForm.jsp
-로그아웃				/logout.do							kr.ac.kopo.controller.LogoutController						/common/alert.jsp (→ /recipe/list.do)
+로그아웃				/logout.do							kr.ac.kopo.controller.LogoutController						로그인 상태면 /common/alert.jsp (→ /recipe/list.do)
+															비로그인이면 redirect:/recipe/list.do
 마이페이지				/mypage.do							kr.ac.kopo.controller.MyPageController						/member/mypage.jsp
 내정보수정폼			/myInfoUpdate.do					kr.ac.kopo.controller.MyInfoUpdateController				/member/myInfoUpdateForm.jsp
 내정보수정수행			/myInfoUpdateProcess.do				kr.ac.kopo.controller.MyInfoUpdateProcessController			성공시 /common/alert.jsp (→ /mypage.do)
