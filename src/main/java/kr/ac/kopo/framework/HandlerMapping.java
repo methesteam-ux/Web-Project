@@ -5,6 +5,8 @@ import java.util.Map;
 
 import kr.ac.kopo.controller.Controller;
 import kr.ac.kopo.controller.DbTestController;
+import kr.ac.kopo.controller.JoinController;
+import kr.ac.kopo.controller.JoinProcessController;
 import kr.ac.kopo.controller.RecipeListController;
 
 /**
@@ -17,6 +19,10 @@ public class HandlerMapping {
 
 	public HandlerMapping() {
 		mappings = new HashMap<String, Controller>();
+
+		// 회원
+		mappings.put("/join.do", new JoinController());
+		mappings.put("/joinProcess.do", new JoinProcessController());
 
 		// 레시피
 		mappings.put("/recipe/list.do", new RecipeListController());

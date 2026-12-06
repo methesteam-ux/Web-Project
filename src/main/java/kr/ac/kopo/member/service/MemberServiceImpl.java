@@ -1,0 +1,36 @@
+package kr.ac.kopo.member.service;
+
+import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
+
+import kr.ac.kopo.member.dao.MemberDAO;
+import kr.ac.kopo.member.dao.MemberDAOImpl;
+import kr.ac.kopo.member.vo.MemberVO;
+import kr.ac.kopo.util.PasswordUtil;
+
+public class MemberServiceImpl implements MemberService {
+
+	private MemberDAO memberDAO = new MemberDAOImpl();
+
+	@Override
+	public boolean isIdUsed(String id) throws SQLException {
+		return memberDAO.selectById(id) != null;
+	}
+
+	@Override
+	public boolean join(MemberVO member) throws SQLException {
+
+		MemberVO newMember = new MemberVO();
+		newMember.setId(member.getId());
+		newMember.setPassword(PasswordUtil.hash(member.getPassword()));
+		newMember.setName(member.getName());
+
+		try {
+			memberDAO.insert(newMember);
+			return true;
+		} catch (SQLIntegrityConstraintViolationException e) {
+			// 중복 검사와 저장 사이에 누가 같은 아이디로 먼저 가입한 경우 (기본키 중복)
+			return false;
+		}
+	}
+}

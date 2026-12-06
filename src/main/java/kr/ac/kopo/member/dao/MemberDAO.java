@@ -1,0 +1,14 @@
+package kr.ac.kopo.member.dao;
+
+import java.sql.SQLException;
+
+import kr.ac.kopo.member.vo.MemberVO;
+
+public interface MemberDAO {
+
+	/** 아이디로 회원 조회 (비밀번호는 읽지 않음). 없으면 null */
+	MemberVO selectById(String id) throws SQLException;
+
+	/** 회원 저장 (password 는 해시값). 같은 아이디가 있으면 SQLIntegrityConstraintViolationException */
+	void insert(MemberVO member) throws SQLException;
+}

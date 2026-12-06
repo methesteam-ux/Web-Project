@@ -1,0 +1,35 @@
+package kr.ac.kopo.util;
+
+/**
+ * 입력값 검사 도우미 (User-001, User-006)
+ * 화면의 maxlength, required 는 보조일 뿐이고, 서버에서 이 메서드로 다시 검사한다.
+ */
+public class InputCheck {
+
+	/** null 이면 "" (비밀번호처럼 공백을 지우면 안 되는 값에 쓴다) */
+	public static String value(String s) {
+		return s == null ? "" : s;
+	}
+
+	/** null 이면 "", 아니면 앞뒤 공백을 지운다 */
+	public static String trim(String s) {
+		return s == null ? "" : s.trim();
+	}
+
+	/** 아이디: 영문 소문자로 시작하는 영문 소문자·숫자 4~20자 */
+	public static boolean isValidId(String id) {
+		return id.matches("[a-z][a-z0-9]{3,19}");
+	}
+
+	/** 비밀번호: 8~20자, 영문과 숫자를 각각 1자 이상 포함 */
+	public static boolean isValidPassword(String password) {
+		return password.length() >= 8 && password.length() <= 20
+				&& password.matches(".*[A-Za-z].*")
+				&& password.matches(".*[0-9].*");
+	}
+
+	/** 이름: 한글·영문·숫자 2~10자 (가-힣 은 한글 '가'~'힣') */
+	public static boolean isValidName(String name) {
+		return name.matches("[\\uAC00-\\uD7A3A-Za-z0-9]{2,10}");
+	}
+}
