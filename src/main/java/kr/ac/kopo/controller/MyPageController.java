@@ -5,6 +5,8 @@ import jakarta.servlet.http.HttpServletResponse;
 import kr.ac.kopo.member.service.MemberService;
 import kr.ac.kopo.member.service.MemberServiceImpl;
 import kr.ac.kopo.member.vo.MemberVO;
+import kr.ac.kopo.recipe.service.RecipeService;
+import kr.ac.kopo.recipe.service.RecipeServiceImpl;
 import kr.ac.kopo.util.AccessUtil;
 
 /**
@@ -13,7 +15,7 @@ import kr.ac.kopo.util.AccessUtil;
  * 작업순서
  * 1. 로그인 검사 (F-05)
  * 2. 세션의 아이디로 DB 에서 회원 정보를 다시 조회 (가입일 포함)
- * 3. (2단계 끝에 추가) 내가 쓴 레시피 목록
+ * 3. 내가 쓴 레시피 목록 (최신순, 좋아요 수 포함)
  */
 public class MyPageController implements Controller {
 
@@ -36,7 +38,10 @@ public class MyPageController implements Controller {
 			return AccessUtil.alert(request, "로그인이 필요한 기능입니다.", "/login.do");
 		}
 
+		RecipeService recipeService = new RecipeServiceImpl();
+
 		request.setAttribute("member", member);
+		request.setAttribute("myRecipeList", recipeService.getMyRecipeList(member.getId()));
 		return "/member/mypage.jsp";
 	}
 

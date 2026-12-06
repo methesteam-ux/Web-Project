@@ -71,6 +71,28 @@ public class RecipeDAOImpl implements RecipeDAO {
 	}
 
 	@Override
+	public List<RecipeVO> selectByWriter(String writerId) throws SQLException {
+
+		String sql = SELECT_RECIPE + " where r.writer_id = ? order by r.no desc ";
+
+		List<RecipeVO> list = new ArrayList<RecipeVO>();
+
+		try (
+				Connection conn = new ConnectionFactory().getConnection();
+				PreparedStatement pstmt = conn.prepareStatement(sql);
+		) {
+			pstmt.setString(1, writerId);
+
+			try (ResultSet rs = pstmt.executeQuery()) {
+				while (rs.next()) {
+					list.add(toRecipe(rs));
+				}
+			}
+		}
+		return list;
+	}
+
+	@Override
 	public RecipeVO selectByNo(int no) throws SQLException {
 
 		String sql = SELECT_RECIPE + " where r.no = ? ";
