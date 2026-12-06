@@ -6,8 +6,31 @@
 
   <display-name>myproject</display-name>
 
+  <!-- 요청·응답 문자 인코딩 UTF-8 (SYS-006). Tomcat 기본 설정과 같은 값을 적어 둔다 -->
+  <request-character-encoding>UTF-8</request-character-encoding>
+  <response-character-encoding>UTF-8</response-character-encoding>
+
+  <!-- 30분 동안 요청이 없으면 로그인이 풀린다 (Sec-004) -->
+  <session-config>
+    <session-timeout>30</session-timeout>
+  </session-config>
+
   <welcome-file-list>
     <welcome-file>index.jsp</welcome-file>
   </welcome-file-list>
+
+  <!-- 공통 오류 화면 (UI-002). 오류 내용은 화면에 보이지 않고 서버 로그에만 남는다 -->
+  <error-page>
+    <error-code>404</error-code>
+    <location>/common/error.jsp</location>
+  </error-page>
+  <error-page>
+    <error-code>500</error-code>
+    <location>/common/error.jsp</location>
+  </error-page>
+  <error-page>
+    <exception-type>java.lang.Throwable</exception-type>
+    <location>/common/error.jsp</location>
+  </error-page>
 
 </web-app>
