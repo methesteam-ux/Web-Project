@@ -3,6 +3,7 @@ package kr.ac.kopo.framework;
 import java.util.HashMap;
 import java.util.Map;
 
+import kr.ac.kopo.controller.CommentWriteProcessController;
 import kr.ac.kopo.controller.Controller;
 import kr.ac.kopo.controller.JoinController;
 import kr.ac.kopo.controller.JoinProcessController;
@@ -49,6 +50,9 @@ public class HandlerMapping {
 		mappings.put("/recipe/update.do", new RecipeUpdateController());
 		mappings.put("/recipe/updateProcess.do", new RecipeUpdateProcessController());
 		mappings.put("/recipe/deleteProcess.do", new RecipeDeleteProcessController());
+
+		// 댓글
+		mappings.put("/comment/writeProcess.do", new CommentWriteProcessController());
 	}
 
 	public Controller getController(String uri) {

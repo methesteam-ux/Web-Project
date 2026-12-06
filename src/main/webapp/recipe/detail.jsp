@@ -81,6 +81,42 @@
 				</form>
 			</c:if>
 		</p>
+
+		<%-- 댓글 (Cmt-001). 누구나 보고, 로그인한 사용자만 쓴다 --%>
+		<div class="comments">
+			<h3>댓글 ${ commentList.size() }개</h3>
+			<c:choose>
+				<c:when test="${ empty commentList }">
+					<p class="empty">첫 댓글을 남겨 보세요.</p>
+				</c:when>
+				<c:otherwise>
+					<ul class="comment-list">
+						<c:forEach var="comment" items="${ commentList }">
+							<li>
+								<p class="meta"><c:out value="${ comment.writerName }"/> · ${ comment.regDate }</p>
+								<div class="pre-wrap"><c:out value="${ comment.content }"/></div>
+							</li>
+						</c:forEach>
+					</ul>
+				</c:otherwise>
+			</c:choose>
+
+			<c:choose>
+				<c:when test="${ not empty userVO }">
+					<form class="comment-form" action="${ pageContext.request.contextPath }/comment/writeProcess.do" method="post">
+						<input type="hidden" name="recipeNo" value="${ recipe.no }">
+						<textarea name="content" maxlength="300" required placeholder="댓글을 입력하세요 (최대 300자)"></textarea>
+						<button type="submit">등록</button>
+					</form>
+				</c:when>
+				<c:otherwise>
+					<p class="help">
+						댓글을 쓰려면 로그인하세요.
+						<a class="btn btn-sub" href="${ pageContext.request.contextPath }/login.do">로그인</a>
+					</p>
+				</c:otherwise>
+			</c:choose>
+		</div>
 	</section>
 	<footer>
 		<jsp:include page="/include/footer.jsp" />

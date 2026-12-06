@@ -296,3 +296,36 @@ img.detail-photo {
 	margin-bottom: 24px;
 	font-size: 17px;
 }
+
+/* ---------- 댓글 (recipe/detail.jsp) ---------- */
+.comments {
+	margin-top: 32px;
+	padding-top: 16px;
+	border-top: 2px solid #ddd;
+}
+
+.comment-list {
+	list-style: none;
+	padding: 0;
+}
+
+.comment-list li {
+	padding: 10px 0;
+	border-bottom: 1px solid #eee;
+}
+
+.comment-list .meta {
+	margin: 0 0 4px 0;
+}
+
+.comment-form {
+	display: flex;
+	gap: 8px;
+	align-items: flex-end;
+	margin-top: 12px;
+}
+
+.comment-form textarea {
+	width: 500px;
+	height: 60px;
+}
