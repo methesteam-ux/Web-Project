@@ -4,7 +4,7 @@
 <%--
 	공지 상세 (S-10). F-18
 	request : notice (제목, 작성자 이름, 등록일, 내용)
-	버튼: [목록] 모두
+	버튼: [목록] 모두, [수정] 관리자만 (서버에서도 다시 확인)
 --%>
 <!DOCTYPE html>
 <html lang="ko">
@@ -27,6 +27,9 @@
 
 		<p class="buttons">
 			<a class="btn btn-sub" href="${ pageContext.request.contextPath }/notice/list.do">목록</a>
+			<c:if test="${ userVO.type eq 'S' }">
+				<a class="btn" href="${ pageContext.request.contextPath }/notice/update.do?no=${ notice.no }">수정</a>
+			</c:if>
 		</p>
 	</section>
 	<footer>

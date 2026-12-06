@@ -15,4 +15,7 @@ public interface NoticeService {
 
 	/** 공지 등록. 관리자 확인·입력 검사는 컨트롤러가 먼저 한다 */
 	void write(NoticeVO notice) throws SQLException;
+
+	/** 공지 수정. 관리자 확인·입력 검사는 컨트롤러가 먼저 한다 */
+	void modify(NoticeVO notice) throws SQLException;
 }

@@ -15,4 +15,7 @@ public interface NoticeDAO {
 
 	/** 공지 등록 (번호는 시퀀스, 등록일은 sysdate) */
 	void insert(NoticeVO notice) throws SQLException;
+
+	/** 공지 수정 (제목, 내용. 작성자·등록일은 그대로) */
+	void update(NoticeVO notice) throws SQLException;
 }

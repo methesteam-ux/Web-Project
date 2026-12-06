@@ -25,4 +25,9 @@ public class NoticeServiceImpl implements NoticeService {
 	public void write(NoticeVO notice) throws SQLException {
 		noticeDAO.insert(notice);
 	}
+
+	@Override
+	public void modify(NoticeVO notice) throws SQLException {
+		noticeDAO.update(notice);
+	}
 }

@@ -17,6 +17,8 @@ import kr.ac.kopo.controller.MyInfoUpdateProcessController;
 import kr.ac.kopo.controller.MyPageController;
 import kr.ac.kopo.controller.NoticeDetailController;
 import kr.ac.kopo.controller.NoticeListController;
+import kr.ac.kopo.controller.NoticeUpdateController;
+import kr.ac.kopo.controller.NoticeUpdateProcessController;
 import kr.ac.kopo.controller.NoticeWriteController;
 import kr.ac.kopo.controller.NoticeWriteProcessController;
 import kr.ac.kopo.controller.RecipeDeleteProcessController;
@@ -69,6 +71,8 @@ public class HandlerMapping {
 		mappings.put("/notice/detail.do", new NoticeDetailController());
 		mappings.put("/notice/write.do", new NoticeWriteController());
 		mappings.put("/notice/writeProcess.do", new NoticeWriteProcessController());
+		mappings.put("/notice/update.do", new NoticeUpdateController());
+		mappings.put("/notice/updateProcess.do", new NoticeUpdateProcessController());
 	}
 
 	public Controller getController(String uri) {

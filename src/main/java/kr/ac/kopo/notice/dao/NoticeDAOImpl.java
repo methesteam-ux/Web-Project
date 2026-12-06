@@ -91,4 +91,20 @@ public class NoticeDAOImpl implements NoticeDAO {
 			pstmt.executeUpdate();
 		}
 	}
+
+	@Override
+	public void update(NoticeVO notice) throws SQLException {
+
+		String sql = "update t_notice set title = ?, content = ? where no = ? ";
+
+		try (
+				Connection conn = new ConnectionFactory().getConnection();
+				PreparedStatement pstmt = conn.prepareStatement(sql);
+		) {
+			pstmt.setString(1, notice.getTitle());
+			pstmt.setString(2, notice.getContent());
+			pstmt.setInt(3, notice.getNo());
+			pstmt.executeUpdate();
+		}
+	}
 }
