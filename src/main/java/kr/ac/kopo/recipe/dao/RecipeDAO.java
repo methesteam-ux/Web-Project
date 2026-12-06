@@ -15,4 +15,7 @@ public interface RecipeDAO {
 
 	/** 조회수 +1. 바뀐 행 수(없는 번호면 0) */
 	int increaseViewCnt(int no) throws SQLException;
+
+	/** 레시피 저장 (번호는 시퀀스, 조회수 0) */
+	void insert(RecipeVO recipe) throws SQLException;
 }

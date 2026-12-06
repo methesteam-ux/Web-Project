@@ -79,6 +79,30 @@ public class RecipeDAOImpl implements RecipeDAO {
 		}
 	}
 
+	@Override
+	public void insert(RecipeVO recipe) throws SQLException {
+
+		String sql  = "insert into t_recipe (no, category_no, writer_id, title, summary, cook_time, ";
+			   sql += "                      ingredients, steps, photo, view_cnt, reg_date) ";
+			   sql += "values (seq_t_recipe_no.nextval, ?, ?, ?, ?, ?, ?, ?, ?, 0, sysdate) ";
+
+		try (
+				Connection conn = new ConnectionFactory().getConnection();
+				PreparedStatement pstmt = conn.prepareStatement(sql);
+		) {
+			pstmt.setInt(1, recipe.getCategoryNo());
+			pstmt.setString(2, recipe.getWriterId());
+			pstmt.setString(3, recipe.getTitle());
+			pstmt.setString(4, recipe.getSummary());   // 비었으면 null
+			pstmt.setInt(5, recipe.getCookTime());
+			pstmt.setString(6, recipe.getIngredients());
+			pstmt.setString(7, recipe.getSteps());
+			pstmt.setString(8, recipe.getPhoto());     // 사진이 없으면 null
+
+			pstmt.executeUpdate();
+		}
+	}
+
 	/** 조회 결과 한 줄을 RecipeVO 로 */
 	private RecipeVO toRecipe(ResultSet rs) throws SQLException {
 		RecipeVO recipe = new RecipeVO();

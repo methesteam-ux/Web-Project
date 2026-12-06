@@ -14,6 +14,8 @@ import kr.ac.kopo.controller.MyInfoUpdateProcessController;
 import kr.ac.kopo.controller.MyPageController;
 import kr.ac.kopo.controller.RecipeDetailController;
 import kr.ac.kopo.controller.RecipeListController;
+import kr.ac.kopo.controller.RecipeWriteController;
+import kr.ac.kopo.controller.RecipeWriteProcessController;
 
 /**
  * 요청 주소와 컨트롤러를 짝지어 둔다. (수업 예제 구조)
@@ -39,6 +41,8 @@ public class HandlerMapping {
 		// 레시피
 		mappings.put("/recipe/list.do", new RecipeListController());
 		mappings.put("/recipe/detail.do", new RecipeDetailController());
+		mappings.put("/recipe/write.do", new RecipeWriteController());
+		mappings.put("/recipe/writeProcess.do", new RecipeWriteProcessController());
 	}
 
 	public Controller getController(String uri) {

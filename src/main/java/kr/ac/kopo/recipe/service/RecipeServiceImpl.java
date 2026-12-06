@@ -28,4 +28,9 @@ public class RecipeServiceImpl implements RecipeService {
 	public RecipeVO getRecipe(int no) throws SQLException {
 		return recipeDAO.selectByNo(no);
 	}
+
+	@Override
+	public void write(RecipeVO recipe) throws SQLException {
+		recipeDAO.insert(recipe);
+	}
 }

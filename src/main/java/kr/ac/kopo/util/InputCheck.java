@@ -16,6 +16,19 @@ public class InputCheck {
 		return s == null ? "" : s.trim();
 	}
 
+	/**
+	 * 여러 줄 글: 줄바꿈을 LF 하나로 맞추고 앞뒤 공백을 지운다.
+	 * 브라우저는 줄바꿈을 CR+LF(두 글자)로 보내므로, 줄바꿈을 한 글자로 세려면 먼저 바꿔야 한다.
+	 */
+	public static String text(String s) {
+		return value(s).replace("\r\n", "\n").replace('\r', '\n').trim();
+	}
+
+	/** 글자 수 (한글·영문·이모지 모두 한 글자로 센다) */
+	public static int length(String s) {
+		return s.codePointCount(0, s.length());
+	}
+
 	/** 숫자로 바꾼다. 비었거나 숫자가 아니면 null (주소의 번호 등) */
 	public static Integer toInt(String s) {
 		try {

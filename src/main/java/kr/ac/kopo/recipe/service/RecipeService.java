@@ -15,4 +15,7 @@ public interface RecipeService {
 
 	/** 레시피 한 개 (조회수는 그대로). 없으면 null. 수정·삭제의 작성자 확인용 */
 	RecipeVO getRecipe(int no) throws SQLException;
+
+	/** 레시피 등록. 작성자(writerId)는 컨트롤러가 세션 아이디로 넣는다 */
+	void write(RecipeVO recipe) throws SQLException;
 }
