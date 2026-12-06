@@ -1,10 +1,12 @@
 package kr.ac.kopo.controller;
 
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.Part;
 import kr.ac.kopo.category.service.CategoryService;
 import kr.ac.kopo.category.service.CategoryServiceImpl;
 import kr.ac.kopo.recipe.vo.RecipeVO;
 import kr.ac.kopo.util.InputCheck;
+import kr.ac.kopo.util.PhotoUtil;
 
 /**
  * 레시피 등록·수정 폼의 입력값 읽기와 검사 (Recipe-004, Recipe-005).
@@ -36,9 +38,9 @@ public class RecipeForm {
 
 	/**
 	 * Recipe-004 표 순서대로 검사해서 첫 번째 오류 문구를 돌려준다. 오류가 없으면 null.
-	 * (사진 검사는 사진 업로드를 붙일 때 이 뒤에 더한다)
+	 * 사진(photo)은 표의 맨 끝이라 마지막에 검사한다. 고르지 않았으면 null 을 넘겨도 된다.
 	 */
-	public static String validate(RecipeVO recipe, HttpServletRequest request) throws Exception {
+	public static String validate(RecipeVO recipe, Part photo, HttpServletRequest request) throws Exception {
 
 		CategoryService categoryService = new CategoryServiceImpl();
 		String cookTimeText = (String) request.getAttribute("cookTimeText");
@@ -70,6 +72,6 @@ public class RecipeForm {
 		if (InputCheck.length(recipe.getSteps()) > 1000) {
 			return "조리 순서는 1000자 이하로 입력하세요.";
 		}
-		return null;
+		return PhotoUtil.check(photo);
 	}
 }

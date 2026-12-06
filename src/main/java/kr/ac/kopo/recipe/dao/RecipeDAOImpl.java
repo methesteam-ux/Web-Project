@@ -131,8 +131,10 @@ public class RecipeDAOImpl implements RecipeDAO {
 	@Override
 	public void update(RecipeVO recipe) throws SQLException {
 
+		// 사진은 새 사진이 있을 때만 바꾼다: ? 가 null 이면 nvl 이 지금 값(photo)을 그대로 쓴다
 		String sql  = "update t_recipe ";
-			   sql += "   set category_no = ?, title = ?, summary = ?, cook_time = ?, ingredients = ?, steps = ? ";
+			   sql += "   set category_no = ?, title = ?, summary = ?, cook_time = ?, ingredients = ?, steps = ?, ";
+			   sql += "       photo = nvl(?, photo) ";
 			   sql += " where no = ? ";
 
 		try (
@@ -145,7 +147,8 @@ public class RecipeDAOImpl implements RecipeDAO {
 			pstmt.setInt(4, recipe.getCookTime());
 			pstmt.setString(5, recipe.getIngredients());
 			pstmt.setString(6, recipe.getSteps());
-			pstmt.setInt(7, recipe.getNo());
+			pstmt.setString(7, recipe.getPhoto());     // 새 사진 저장 이름 또는 null
+			pstmt.setInt(8, recipe.getNo());
 
 			pstmt.executeUpdate();
 		}

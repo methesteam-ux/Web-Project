@@ -22,7 +22,7 @@
 			<p class="error-msg"><c:out value="${ errorMsg }"/></p>
 		</c:if>
 
-		<form action="${ pageContext.request.contextPath }/recipe/updateProcess.do" method="post">
+		<form action="${ pageContext.request.contextPath }/recipe/updateProcess.do" method="post" enctype="multipart/form-data">
 			<input type="hidden" name="no" value="${ recipe.no }">
 			<jsp:include page="/recipe/formFields.jsp" />
 			<p>

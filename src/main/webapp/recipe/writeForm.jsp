@@ -22,7 +22,7 @@
 			<p class="error-msg"><c:out value="${ errorMsg }"/></p>
 		</c:if>
 
-		<form action="${ pageContext.request.contextPath }/recipe/writeProcess.do" method="post">
+		<form action="${ pageContext.request.contextPath }/recipe/writeProcess.do" method="post" enctype="multipart/form-data">
 			<jsp:include page="/recipe/formFields.jsp" />
 			<p>
 				<button type="submit">등록</button>

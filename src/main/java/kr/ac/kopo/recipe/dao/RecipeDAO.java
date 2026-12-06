@@ -22,7 +22,7 @@ public interface RecipeDAO {
 	/** 레시피 저장 (번호는 시퀀스, 조회수 0) */
 	void insert(RecipeVO recipe) throws SQLException;
 
-	/** 레시피 수정 (작성자·조회수·등록일은 그대로) */
+	/** 레시피 수정 (작성자·조회수·등록일은 그대로. 사진은 photo 가 null 이 아니면 바꾸고, null 이면 그대로) */
 	void update(RecipeVO recipe) throws SQLException;
 
 	/** 레시피 삭제 (댓글·좋아요는 ON DELETE CASCADE 로 함께 지워진다) */
