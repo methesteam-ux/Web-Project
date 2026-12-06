@@ -20,6 +20,6 @@ INSERT INTO t_category (category_no, name) VALUES (7, '기타');
 
 -- 2. 관리자 계정 (Data-005) - 가입 화면으로는 관리자를 만들 수 없음
 INSERT INTO t_member (id, password, name, type)
-VALUES ('admin', 'ac9689e2272427085e35b9d3e3e8bed88cb3434828b43b86fc0596cad4c6e270', '관리자', 'S');
+VALUES ('admin', '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', '관리자', 'S');
 
 COMMIT;
