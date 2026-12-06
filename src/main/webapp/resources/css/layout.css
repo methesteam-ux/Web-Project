@@ -150,6 +150,15 @@ table.list td.title {
 	text-align: left;
 }
 
+/* 목록의 작은 사진 */
+img.thumb {
+	width: 64px;
+	height: 48px;
+	object-fit: cover;
+	border-radius: 4px;
+	vertical-align: middle;
+}
+
 /* ---------- 입력 폼 ---------- */
 table.form {
 	border-collapse: collapse;

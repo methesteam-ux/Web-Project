@@ -1,0 +1,67 @@
+package kr.ac.kopo.recipe.dao;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import kr.ac.kopo.recipe.vo.RecipeVO;
+import kr.ac.kopo.util.ConnectionFactory;
+
+/**
+ * t_recipe 테이블 처리.
+ * 목록·상세는 카테고리 이름, 작성자 이름, 좋아요 수(t_like 에서 COUNT)를 함께 읽는다.
+ */
+public class RecipeDAOImpl implements RecipeDAO {
+
+	/** 목록·상세 공통 SELECT (조건과 정렬은 뒤에 붙인다) */
+	private static final String SELECT_RECIPE =
+			  "select r.no, r.category_no, c.name as category_name, r.writer_id, m.name as writer_name, "
+			+ "       r.title, r.summary, r.cook_time, r.ingredients, r.steps, r.photo, r.view_cnt, "
+			+ "       to_char(r.reg_date, 'yyyy-mm-dd') as reg_date, "
+			+ "       (select count(*) from t_like l where l.recipe_no = r.no) as like_cnt "
+			+ "  from t_recipe r "
+			+ "  join t_category c on c.category_no = r.category_no "
+			+ "  join t_member m on m.id = r.writer_id ";
+
+	@Override
+	public List<RecipeVO> selectAll() throws SQLException {
+
+		String sql = SELECT_RECIPE + " order by r.no desc ";
+
+		List<RecipeVO> list = new ArrayList<RecipeVO>();
+
+		try (
+				Connection conn = new ConnectionFactory().getConnection();
+				PreparedStatement pstmt = conn.prepareStatement(sql);
+				ResultSet rs = pstmt.executeQuery();
+		) {
+			while (rs.next()) {
+				list.add(toRecipe(rs));
+			}
+		}
+		return list;
+	}
+
+	/** 조회 결과 한 줄을 RecipeVO 로 */
+	private RecipeVO toRecipe(ResultSet rs) throws SQLException {
+		RecipeVO recipe = new RecipeVO();
+		recipe.setNo(rs.getInt("no"));
+		recipe.setCategoryNo(rs.getInt("category_no"));
+		recipe.setCategoryName(rs.getString("category_name"));
+		recipe.setWriterId(rs.getString("writer_id"));
+		recipe.setWriterName(rs.getString("writer_name"));
+		recipe.setTitle(rs.getString("title"));
+		recipe.setSummary(rs.getString("summary"));
+		recipe.setCookTime(rs.getInt("cook_time"));
+		recipe.setIngredients(rs.getString("ingredients"));
+		recipe.setSteps(rs.getString("steps"));
+		recipe.setPhoto(rs.getString("photo"));
+		recipe.setViewCnt(rs.getInt("view_cnt"));
+		recipe.setRegDate(rs.getString("reg_date"));
+		recipe.setLikeCnt(rs.getInt("like_cnt"));
+		return recipe;
+	}
+}
