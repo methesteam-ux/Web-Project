@@ -2,9 +2,11 @@
 메인					/ (index.jsp)						-															<jsp:forward page="/recipe/list.do"/> → 레시피 목록
 
 회원가입폼				/join.do							kr.ac.kopo.controller.JoinController						/member/joinForm.jsp
+																														로그인 상태면 redirect:/recipe/list.do
 회원가입수행			/joinProcess.do						kr.ac.kopo.controller.JoinProcessController					성공시 /common/alert.jsp (→ /login.do)
 																														실패시 /member/joinForm.jsp
 로그인폼				/login.do							kr.ac.kopo.controller.LoginController						/member/loginForm.jsp
+																														로그인 상태면 redirect:/recipe/list.do
 로그인수행				/loginProcess.do					kr.ac.kopo.controller.LoginProcessController				성공시 redirect:/recipe/list.do
 																														실패시 /member/loginForm.jsp
 로그아웃				/logout.do							kr.ac.kopo.controller.LogoutController						로그인 상태면 /common/alert.jsp (→ /recipe/list.do)
@@ -30,6 +32,7 @@
 																														실패시 /common/alert.jsp (→ /recipe/detail.do)
 
 좋아요·취소수행			/like/toggleProcess.do				kr.ac.kopo.controller.LikeToggleProcessController			redirect:/recipe/detail.do
+																														없는 레시피면 /common/alert.jsp (→ /recipe/list.do)
 
 공지목록				/notice/list.do						kr.ac.kopo.controller.NoticeListController					/notice/list.jsp
 공지상세				/notice/detail.do					kr.ac.kopo.controller.NoticeDetailController				/notice/detail.jsp
@@ -51,6 +54,9 @@
 - 공통 JSP: /include/topMenu.jsp, /include/footer.jsp (모든 화면에 include)
             /common/alert.jsp (알림 후 이동), /common/error.jsp (web.xml error-page)
 - 권한 검사: 컨트롤러 맨 앞에서 kr.ac.kopo.util.AccessUtil (needLogin / needAdmin / noPermission)
+- 로그인 필요·권한 없음·없는 번호(레시피·댓글·공지·회원)·잘못된 번호는 /common/alert.jsp로 알린 뒤 이동한다.
+  문구와 이동할 곳은 docs/2_설계/화면설계서.md 3장과 요구사항_명세.md 기능명세서의 예외 처리를 따른다.
+- 주소 27개와 컨트롤러 27개는 1:1이다 (kr.ac.kopo.framework.HandlerMapping, 2026-12-07 대조).
 - 레시피 등록·수정 폼은 입력칸을 /recipe/formFields.jsp 하나로 같이 쓴다 (<jsp:include>). 입력 검사는 kr.ac.kopo.controller.RecipeForm
 - 공지 등록·수정 폼은 입력칸을 /notice/formFields.jsp 하나로 같이 쓴다. 입력 검사는 kr.ac.kopo.controller.NoticeForm
 - 레시피 등록·수정 폼은 multipart/form-data (사진). 사진 검사·저장·삭제는 kr.ac.kopo.util.PhotoUtil, 저장 위치는 /upload/recipe/
