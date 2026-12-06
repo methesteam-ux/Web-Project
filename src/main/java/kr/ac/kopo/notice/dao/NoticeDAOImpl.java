@@ -107,4 +107,18 @@ public class NoticeDAOImpl implements NoticeDAO {
 			pstmt.executeUpdate();
 		}
 	}
+
+	@Override
+	public void delete(int no) throws SQLException {
+
+		String sql = "delete from t_notice where no = ? ";
+
+		try (
+				Connection conn = new ConnectionFactory().getConnection();
+				PreparedStatement pstmt = conn.prepareStatement(sql);
+		) {
+			pstmt.setInt(1, no);
+			pstmt.executeUpdate();
+		}
+	}
 }

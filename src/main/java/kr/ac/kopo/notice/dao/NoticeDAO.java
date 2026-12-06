@@ -18,4 +18,7 @@ public interface NoticeDAO {
 
 	/** 공지 수정 (제목, 내용. 작성자·등록일은 그대로) */
 	void update(NoticeVO notice) throws SQLException;
+
+	/** 공지 삭제 */
+	void delete(int no) throws SQLException;
 }

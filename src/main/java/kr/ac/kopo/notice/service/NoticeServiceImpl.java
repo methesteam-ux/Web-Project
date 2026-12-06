@@ -30,4 +30,9 @@ public class NoticeServiceImpl implements NoticeService {
 	public void modify(NoticeVO notice) throws SQLException {
 		noticeDAO.update(notice);
 	}
+
+	@Override
+	public void remove(int no) throws SQLException {
+		noticeDAO.delete(no);
+	}
 }

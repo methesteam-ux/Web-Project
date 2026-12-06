@@ -4,7 +4,7 @@
 <%--
 	공지 상세 (S-10). F-18
 	request : notice (제목, 작성자 이름, 등록일, 내용)
-	버튼: [목록] 모두, [수정] 관리자만 (서버에서도 다시 확인)
+	버튼: [목록] 모두, [수정]·[삭제] 관리자만 (서버에서도 다시 확인)
 --%>
 <!DOCTYPE html>
 <html lang="ko">
@@ -29,6 +29,12 @@
 			<a class="btn btn-sub" href="${ pageContext.request.contextPath }/notice/list.do">목록</a>
 			<c:if test="${ userVO.type eq 'S' }">
 				<a class="btn" href="${ pageContext.request.contextPath }/notice/update.do?no=${ notice.no }">수정</a>
+				<%-- 삭제는 POST 로만 (Sec-005). 누르면 확인 창, [취소]면 보내지 않는다 (UI-004) --%>
+				<form action="${ pageContext.request.contextPath }/notice/deleteProcess.do" method="post"
+				      onsubmit="return confirm('공지를 삭제하시겠습니까?');">
+					<input type="hidden" name="no" value="${ notice.no }">
+					<button type="submit" class="btn-danger">삭제</button>
+				</form>
 			</c:if>
 		</p>
 	</section>
