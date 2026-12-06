@@ -93,8 +93,9 @@ def parse(md):
         if m and cur_title is not None:
             close_block()
             bid, name = m.group(1), m.group(2)
-            optional = name.endswith(" - 선택")
-            name = name.replace(" - 선택", "")
+            mo = re.search(r" - (미구현\(선택\)|선택)$", name)   # 선택 기능 표시 (v1.6부터 "미구현(선택)")
+            optional = mo.group(1) if mo else None
+            name = name[:mo.start()] if mo else name
             block = {"id": bid, "name": name, "rows": {}, "detail": [], "optional": optional}
             if part in ("func", "nonfunc"):
                 block["rows"]["요구사항분류"] = PREFIX.get(bid.split("-")[0], "")
@@ -215,7 +216,7 @@ def build(data, out):
                     put(ws, r, 1, "요구사항분류", bold=True, fill=KEY_FILL)
                     put(ws, r, 2, b["rows"].get("요구사항분류", ""))
                     put(ws, r, 3, "요구사항명", bold=True, fill=KEY_FILL)
-                    nm = b["name"] + (" [선택]" if b["optional"] else "")
+                    nm = b["name"] + (f" [{b['optional']}]" if b["optional"] else "")
                     put(ws, r, 4, nm)
                     r += 1
                     pairs = [("요구사항 ID", b["id"]), ("요구사항 상세", b["detail"])]
