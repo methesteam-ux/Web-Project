@@ -150,6 +150,11 @@ table.list td.title {
 	text-align: left;
 }
 
+/* 목록 위 검색 폼 */
+form.search {
+	margin-bottom: 12px;
+}
+
 /* 목록의 작은 사진 */
 img.thumb {
 	width: 64px;

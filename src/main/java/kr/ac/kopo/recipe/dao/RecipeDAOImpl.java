@@ -27,19 +27,44 @@ public class RecipeDAOImpl implements RecipeDAO {
 			+ "  join t_member m on m.id = r.writer_id ";
 
 	@Override
-	public List<RecipeVO> selectAll() throws SQLException {
+	public List<RecipeVO> selectList(String keyword, int categoryNo) throws SQLException {
 
-		String sql = SELECT_RECIPE + " order by r.no desc ";
+		boolean byKeyword  = !keyword.isEmpty();
+		boolean byCategory = categoryNo != 0;
+
+		// 조건 4가지(없음 / 검색어만 / 카테고리만 / 둘 다)를 고정된 문자열로 고른다. 값은 모두 ? 로 넣는다 (Sec-001)
+		String where;
+		if (byKeyword && byCategory) {
+			where = " where upper(r.title) like upper(?) escape '\\' and r.category_no = ? ";
+		} else if (byKeyword) {
+			where = " where upper(r.title) like upper(?) escape '\\' ";
+		} else if (byCategory) {
+			where = " where r.category_no = ? ";
+		} else {
+			where = "";
+		}
+		String sql = SELECT_RECIPE + where + " order by r.no desc ";
 
 		List<RecipeVO> list = new ArrayList<RecipeVO>();
 
 		try (
 				Connection conn = new ConnectionFactory().getConnection();
 				PreparedStatement pstmt = conn.prepareStatement(sql);
-				ResultSet rs = pstmt.executeQuery();
 		) {
-			while (rs.next()) {
-				list.add(toRecipe(rs));
+			int i = 1;
+			if (byKeyword) {
+				// 검색어 안의 % _ 는 글자 그대로 찾도록 \ 를 붙이고, 앞뒤 % 는 자바에서 붙인다
+				String escaped = keyword.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
+				pstmt.setString(i++, "%" + escaped + "%");
+			}
+			if (byCategory) {
+				pstmt.setInt(i++, categoryNo);
+			}
+
+			try (ResultSet rs = pstmt.executeQuery()) {
+				while (rs.next()) {
+					list.add(toRecipe(rs));
+				}
 			}
 		}
 		return list;

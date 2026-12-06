@@ -12,8 +12,8 @@ public class RecipeServiceImpl implements RecipeService {
 	private RecipeDAO recipeDAO = new RecipeDAOImpl();
 
 	@Override
-	public List<RecipeVO> getRecipeList() throws SQLException {
-		return recipeDAO.selectAll();
+	public List<RecipeVO> getRecipeList(String keyword, int categoryNo) throws SQLException {
+		return recipeDAO.selectList(keyword, categoryNo);
 	}
 
 	@Override

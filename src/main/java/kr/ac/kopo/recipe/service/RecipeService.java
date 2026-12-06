@@ -7,8 +7,8 @@ import kr.ac.kopo.recipe.vo.RecipeVO;
 
 public interface RecipeService {
 
-	/** 레시피 전체 (최신순) */
-	List<RecipeVO> getRecipeList() throws SQLException;
+	/** 레시피 목록 (최신순). keyword "" 이면 검색어 없음, categoryNo 0 이면 전체 */
+	List<RecipeVO> getRecipeList(String keyword, int categoryNo) throws SQLException;
 
 	/** 상세 보기: 조회수를 1 올리고 레시피를 돌려준다. 없으면 null */
 	RecipeVO viewRecipe(int no) throws SQLException;

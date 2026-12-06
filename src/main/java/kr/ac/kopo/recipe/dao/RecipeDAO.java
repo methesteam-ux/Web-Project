@@ -7,8 +7,11 @@ import kr.ac.kopo.recipe.vo.RecipeVO;
 
 public interface RecipeDAO {
 
-	/** 레시피 전체 (번호 내림차순 = 최신순) */
-	List<RecipeVO> selectAll() throws SQLException;
+	/**
+	 * 레시피 목록 (번호 내림차순 = 최신순)
+	 * keyword 가 "" 이 아니면 제목에 들어 있는 것만(대소문자 무시), categoryNo 가 0 이 아니면 그 카테고리만
+	 */
+	List<RecipeVO> selectList(String keyword, int categoryNo) throws SQLException;
 
 	/** 번호로 레시피 한 개. 없으면 null */
 	RecipeVO selectByNo(int no) throws SQLException;

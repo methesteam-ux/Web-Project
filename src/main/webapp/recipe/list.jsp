@@ -2,8 +2,9 @@
     pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%--
-	레시피 목록 - 메인 화면 (S-01). F-08
-	request : recipeList (레시피 목록), totalCount (건수)
+	레시피 목록 - 메인 화면 (S-01). F-08, F-09
+	request : recipeList (레시피 목록), totalCount (건수), categoryList (카테고리 목록),
+	          keyword·categoryNo (검색 조건), searched (조건이 있는지), errorMsg (안내 문구)
 --%>
 <!DOCTYPE html>
 <html lang="ko">
@@ -18,8 +19,31 @@
 	<section>
 		<h2>레시피 목록</h2>
 
+		<%-- 검색은 데이터를 바꾸지 않으므로 GET 폼 --%>
+		<form class="search" action="${ pageContext.request.contextPath }/recipe/list.do" method="get">
+			<select name="categoryNo" title="카테고리">
+				<option value="0">전체</option>
+				<c:forEach var="category" items="${ categoryList }">
+					<option value="${ category.categoryNo }"
+						${ category.categoryNo == categoryNo ? 'selected' : '' }><c:out value="${ category.name }"/></option>
+				</c:forEach>
+			</select>
+			<input type="text" name="keyword" maxlength="50" size="30" title="검색어"
+			       value="<c:out value='${ keyword }'/>" placeholder="제목으로 찾기">
+			<button type="submit">검색</button>
+		</form>
+
+		<c:if test="${ not empty errorMsg }">
+			<p class="error-msg"><c:out value="${ errorMsg }"/></p>
+		</c:if>
+
 		<div class="page-head">
-			<p>전체 ${ totalCount }건</p>
+			<p>
+				<c:choose>
+					<c:when test="${ searched }">검색 결과 ${ totalCount }건</c:when>
+					<c:otherwise>전체 ${ totalCount }건</c:otherwise>
+				</c:choose>
+			</p>
 			<c:if test="${ not empty userVO }">
 				<a class="btn" href="${ pageContext.request.contextPath }/recipe/write.do">레시피 등록</a>
 			</c:if>
@@ -27,7 +51,12 @@
 
 		<c:choose>
 			<c:when test="${ empty recipeList }">
-				<p class="empty">등록된 레시피가 없습니다.</p>
+				<p class="empty">
+					<c:choose>
+						<c:when test="${ searched }">검색 결과가 없습니다.</c:when>
+						<c:otherwise>등록된 레시피가 없습니다.</c:otherwise>
+					</c:choose>
+				</p>
 			</c:when>
 			<c:otherwise>
 				<table class="list">
