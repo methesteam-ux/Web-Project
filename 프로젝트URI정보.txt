@@ -43,9 +43,12 @@
 회원목록				/admin/memberList.do				kr.ac.kopo.controller.AdminMemberListController				/admin/memberList.jsp
 회원강제탈퇴수행		/admin/memberDeleteProcess.do		kr.ac.kopo.controller.AdminMemberDeleteProcessController	/common/alert.jsp (→ /admin/memberList.do)
 
+임시(DB연결확인)		/dbtest.do							kr.ac.kopo.controller.DbTestController						/common/alert.jsp (→ /recipe/list.do)   ※ F-02 로그인이 끝나면 지움
+
 ※ 규칙
 - 화면 표시는 '이름.do'(GET), 처리는 '이름Process.do'(POST)입니다. 로그아웃만 예제처럼 GET 링크입니다.
-- 처리(Process) 주소에 GET으로 들어오면 처리하지 않고 메인으로 보냅니다 (Sec-005).
+- 처리(Process) 주소에 GET으로 들어오면 DispatcherServlet이 처리하지 않고 메인으로 보냅니다 (Sec-005).
 - 접근 권한은 docs/2_설계/화면설계서.md 의 'URI별 접근 권한' 표를 따릅니다.
 - 공통 JSP: /include/topMenu.jsp, /include/footer.jsp (모든 화면에 include)
             /common/alert.jsp (알림 후 이동), /common/error.jsp (web.xml error-page)
+- 권한 검사: 컨트롤러 맨 앞에서 kr.ac.kopo.util.AccessUtil (needLogin / needAdmin / noPermission)

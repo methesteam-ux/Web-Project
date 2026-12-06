@@ -1,0 +1,211 @@
+@charset "UTF-8";
+
+/* 공통 화면 틀 (UI-001). 모든 화면이 topMenu.jsp 를 통해 이 파일을 읽는다 */
+
+body {
+	margin: 0;
+	padding: 0;
+	font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+	font-size: 15px;
+	color: #333;
+	background-color: #fafafa;
+}
+
+a {
+	color: #333;
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+/* ---------- 상단 (topMenu.jsp) ---------- */
+header {
+	background-color: #fff;
+	border-bottom: 3px solid #e8590c;
+}
+
+.top {
+	margin: 0 15%;
+	padding: 14px 0 0;
+}
+
+.top-line {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.logo {
+	font-size: 24px;
+	font-weight: bold;
+	color: #e8590c;
+}
+
+.logo:hover {
+	text-decoration: none;
+}
+
+.welcome {
+	font-size: 14px;
+	color: #555;
+}
+
+.menu {
+	padding: 12px 0;
+}
+
+.menu a {
+	margin-right: 18px;
+	font-weight: bold;
+}
+
+.menu a:hover {
+	color: #e8590c;
+}
+
+/* ---------- 본문 ---------- */
+section {
+	margin: 0 15%;
+	padding: 20px 0 40px;
+	min-height: 500px;
+}
+
+h2 {
+	margin: 10px 0 20px;
+	font-size: 22px;
+}
+
+.page-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.empty {
+	padding: 40px 0;
+	text-align: center;
+	color: #888;
+}
+
+/* ---------- 하단 (footer.jsp) ---------- */
+footer {
+	padding: 20px 15%;
+	background-color: #eee;
+	font-size: 13px;
+	color: #666;
+}
+
+/* ---------- 버튼 ---------- */
+.btn,
+button,
+input[type="submit"] {
+	display: inline-block;
+	padding: 6px 14px;
+	border: 1px solid #e8590c;
+	border-radius: 4px;
+	background-color: #e8590c;
+	color: #fff;
+	font-size: 14px;
+	cursor: pointer;
+}
+
+.btn:hover,
+button:hover,
+input[type="submit"]:hover {
+	background-color: #c94c0a;
+	text-decoration: none;
+}
+
+/* 보조 버튼: 목록, 취소 */
+.btn-sub {
+	background-color: #fff;
+	color: #e8590c;
+}
+
+.btn-sub:hover {
+	background-color: #fff4ec;
+}
+
+/* ---------- 목록 표 ---------- */
+table.list {
+	width: 100%;
+	border-collapse: collapse;
+	background-color: #fff;
+}
+
+table.list th,
+table.list td {
+	padding: 10px;
+	border-bottom: 1px solid #ddd;
+	text-align: center;
+}
+
+table.list th {
+	background-color: #f3f3f3;
+}
+
+table.list td.title {
+	text-align: left;
+}
+
+/* ---------- 입력 폼 ---------- */
+table.form {
+	border-collapse: collapse;
+}
+
+table.form th {
+	width: 130px;
+	padding: 8px;
+	text-align: left;
+	vertical-align: top;
+}
+
+table.form td {
+	padding: 8px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+	padding: 6px;
+	border: 1px solid #bbb;
+	border-radius: 4px;
+	font-family: inherit;
+	font-size: 14px;
+}
+
+textarea {
+	width: 400px;
+	height: 120px;
+}
+
+.help {
+	font-size: 13px;
+	color: #888;
+}
+
+/* 입력 오류 문구 (UI-002) */
+.error-msg {
+	color: #d00;
+	font-weight: bold;
+}
+
+/* 여러 줄 글의 줄바꿈을 그대로 보여 준다 (UI-005) */
+.pre-wrap {
+	white-space: pre-wrap;
+}
+
+/* ---------- 오류 화면 (error.jsp) ---------- */
+.error-box {
+	padding: 60px 0;
+	text-align: center;
+}
+
+.error-box p {
+	margin-bottom: 24px;
+	font-size: 17px;
+}
