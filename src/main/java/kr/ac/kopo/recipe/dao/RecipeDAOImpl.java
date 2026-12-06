@@ -93,6 +93,28 @@ public class RecipeDAOImpl implements RecipeDAO {
 	}
 
 	@Override
+	public List<String> selectPhotosByWriter(String writerId) throws SQLException {
+
+		String sql = "select photo from t_recipe where writer_id = ? and photo is not null ";
+
+		List<String> list = new ArrayList<String>();
+
+		try (
+				Connection conn = new ConnectionFactory().getConnection();
+				PreparedStatement pstmt = conn.prepareStatement(sql);
+		) {
+			pstmt.setString(1, writerId);
+
+			try (ResultSet rs = pstmt.executeQuery()) {
+				while (rs.next()) {
+					list.add(rs.getString("photo"));
+				}
+			}
+		}
+		return list;
+	}
+
+	@Override
 	public RecipeVO selectByNo(int no) throws SQLException {
 
 		String sql = SELECT_RECIPE + " where r.no = ? ";

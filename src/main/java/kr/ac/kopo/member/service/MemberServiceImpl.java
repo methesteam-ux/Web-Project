@@ -65,4 +65,9 @@ public class MemberServiceImpl implements MemberService {
 	public List<MemberVO> getMemberList() throws SQLException {
 		return memberDAO.selectAll();
 	}
+
+	@Override
+	public void removeMember(String id) throws SQLException {
+		memberDAO.delete(id);
+	}
 }

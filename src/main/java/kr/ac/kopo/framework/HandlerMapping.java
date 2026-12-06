@@ -3,6 +3,7 @@ package kr.ac.kopo.framework;
 import java.util.HashMap;
 import java.util.Map;
 
+import kr.ac.kopo.controller.AdminMemberDeleteProcessController;
 import kr.ac.kopo.controller.AdminMemberListController;
 import kr.ac.kopo.controller.CommentDeleteProcessController;
 import kr.ac.kopo.controller.CommentWriteProcessController;
@@ -79,6 +80,7 @@ public class HandlerMapping {
 
 		// 관리자
 		mappings.put("/admin/memberList.do", new AdminMemberListController());
+		mappings.put("/admin/memberDeleteProcess.do", new AdminMemberDeleteProcessController());
 	}
 
 	public Controller getController(String uri) {

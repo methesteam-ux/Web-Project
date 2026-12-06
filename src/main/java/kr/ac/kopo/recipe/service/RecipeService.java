@@ -13,6 +13,9 @@ public interface RecipeService {
 	/** 내가 쓴 레시피 목록 (최신순, F-06) */
 	List<RecipeVO> getMyRecipeList(String writerId) throws SQLException;
 
+	/** 한 회원이 쓴 레시피들의 사진 저장 이름 (F-20 회원 강제 탈퇴) */
+	List<String> getPhotoListByWriter(String writerId) throws SQLException;
+
 	/** 상세 보기: 조회수를 1 올리고 레시피를 돌려준다. 없으면 null */
 	RecipeVO viewRecipe(int no) throws SQLException;
 

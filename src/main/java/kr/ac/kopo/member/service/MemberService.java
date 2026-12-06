@@ -33,4 +33,7 @@ public interface MemberService {
 
 	/** 전체 회원 목록 (최근 가입한 회원이 위). 관리자 확인은 컨트롤러가 먼저 한다 */
 	List<MemberVO> getMemberList() throws SQLException;
+
+	/** 회원 강제 탈퇴. 관리자 확인·대상 확인(관리자 계정은 막음)은 컨트롤러가 먼저 한다 */
+	void removeMember(String id) throws SQLException;
 }

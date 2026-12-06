@@ -16,6 +16,9 @@ public interface RecipeDAO {
 	/** 한 회원이 쓴 레시피 목록 (최신순, 마이페이지) */
 	List<RecipeVO> selectByWriter(String writerId) throws SQLException;
 
+	/** 한 회원이 쓴 레시피들의 사진 저장 이름 (사진이 있는 것만). 회원 강제 탈퇴 때 파일을 지우려고 읽는다 */
+	List<String> selectPhotosByWriter(String writerId) throws SQLException;
+
 	/** 번호로 레시피 한 개. 없으면 null */
 	RecipeVO selectByNo(int no) throws SQLException;
 

@@ -21,4 +21,7 @@ public interface MemberDAO {
 
 	/** 전체 회원 목록 (최근 가입한 회원이 위, 비밀번호는 읽지 않음). 관리자 회원 관리 */
 	List<MemberVO> selectAll() throws SQLException;
+
+	/** 회원 삭제. 그 회원의 레시피·댓글·좋아요는 DB 의 ON DELETE CASCADE 로 함께 지워진다 (Data-002) */
+	void delete(String id) throws SQLException;
 }

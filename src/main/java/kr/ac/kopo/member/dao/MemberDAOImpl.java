@@ -131,6 +131,20 @@ public class MemberDAOImpl implements MemberDAO {
 		return list;
 	}
 
+	@Override
+	public void delete(String id) throws SQLException {
+
+		String sql = "delete from t_member where id = ? ";
+
+		try (
+				Connection conn = new ConnectionFactory().getConnection();
+				PreparedStatement pstmt = conn.prepareStatement(sql);
+		) {
+			pstmt.setString(1, id);
+			pstmt.executeUpdate();
+		}
+	}
+
 	/** 조회 결과 한 줄을 MemberVO 로 (비밀번호는 넣지 않는다) */
 	private MemberVO toMember(ResultSet rs) throws SQLException {
 		MemberVO member = new MemberVO();

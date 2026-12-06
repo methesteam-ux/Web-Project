@@ -22,6 +22,11 @@ public class RecipeServiceImpl implements RecipeService {
 	}
 
 	@Override
+	public List<String> getPhotoListByWriter(String writerId) throws SQLException {
+		return recipeDAO.selectPhotosByWriter(writerId);
+	}
+
+	@Override
 	public RecipeVO viewRecipe(int no) throws SQLException {
 		if (recipeDAO.increaseViewCnt(no) == 0) {
 			return null;
